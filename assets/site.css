@@ -768,5 +768,8 @@ main > section.cafe.slides{padding:0!important;border-top:0;height:100svh;overfl
 .hx__msg--link[href]:hover{text-decoration-thickness:2px}
 .hx__cover:not(.is-hanukkah) .hx__msg--link{pointer-events:none}
 /* the filling photo: frame it so the sufganiyah shows below the headline */
-#hxFill{object-position:45% 80%}
-@media (max-width:760px){#hxFill{object-position:45% 64%}}
+#hxFill{object-position:46% 52%}
+@media (max-width:760px){#hxFill{object-position:46% 50%}}
+/* the headline sits in the upper part of the photo, so the sufganiyah in the middle stays visible */
+.hx__over{justify-content:flex-start;padding-top:calc(var(--navh) + 13vh)}
+@media (max-width:760px){.hx__over{padding-top:calc(var(--navh) + 9vh)}}
