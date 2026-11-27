@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sufganiyot Pre-Order — Asaro Bakery &amp; Cafe</title>
-<meta name="description" content="Pre-order sufganiyot from Asaro Bakery & Cafe, 1629 Cambridge St, Cambridge, MA. Pickup in store December 4–12, 7am – 5pm. Pay at pickup.">
+<meta name="description" content="Pre-order sufganiyot from Asaro Bakery & Cafe, 1629 Cambridge St, Cambridge, MA. Pickup in store December 4–12, 7am – 5pm. Pay online with a Toast payment link before pickup.">
 <meta name="theme-color" content="#c39769">
 <meta property="og:title" content="Sufganiyot Pre-Order — Asaro Bakery & Cafe">
-<meta property="og:description" content="Pickup in store December 4–12, 7am – 5pm. Pay at pickup.">
+<meta property="og:description" content="Pickup in store December 4–12, 7am – 5pm. Pay online before pickup.">
 <meta property="og:image" content="assets/hanukkah/box.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -100,6 +100,8 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .check input{width:20px;height:20px;accent-color:#111;margin-top:2px;flex:none}
 .err{color:var(--err);font-size:13.5px;margin-top:6px;min-height:0}
 .err:empty{display:none}
+.staffbar{background:#111;color:#f5efe6;text-align:center;padding:10px 16px;font-size:12px;letter-spacing:.18em}
+.staffbar[hidden],.staffonly[hidden],#confirmWrap[hidden]{display:none}
 .invalid{border-color:var(--err)!important}
 
 /* summary */
@@ -177,6 +179,7 @@ footer{border-top:1px solid var(--line);padding:26px var(--gutter);font-size:12.
 </head>
 <body>
 
+<div class="staffbar" id="staffBar" hidden>Staff · in-store order — email is optional</div>
 <header class="top">
   <a href="/" aria-label="Asaro Bakery &amp; Cafe — home"><img src="assets/logo-oak.svg" alt="Asaro Bakery &amp; Cafe" width="108" height="32"></a>
   <a class="back" href="/">← Back to site</a>
@@ -190,7 +193,7 @@ footer{border-top:1px solid var(--line);padding:26px var(--gutter);font-size:12.
       <ul class="facts">
         <li><b>Pickup</b><span>In store, December 4–12<br>7am – 5pm</span></li>
         <li><b>Order by</b><span>10am the day before pickup</span></li>
-        <li><b>Payment</b><span>At pickup</span></li>
+        <li><b>Payment</b><span>Online, by the Toast payment link we email you<br>Pay by 10am the day before pickup</span></li>
         <li><b>Where</b><span>1629 Cambridge St, Cambridge, MA</span></li>
       </ul>
     </div>
@@ -233,7 +236,8 @@ footer{border-top:1px solid var(--line);padding:26px var(--gutter);font-size:12.
         </div>
         <div class="field" id="orgField" hidden><label for="org">Organization or event name <span class="opt">(optional)</span></label><input type="text" id="org" autocomplete="organization"></div>
         <div class="field"><label for="notes">Notes or allergies <span class="opt">(optional)</span></label><textarea id="notes"></textarea></div>
-        <label class="check"><input type="checkbox" id="confirm" required><span>I understand payment is at pickup and orders must be placed by 10am the day before pickup.</span></label>
+        <label class="check staffonly" id="paidWrap" hidden><input type="checkbox" id="paidInStore" checked><span><b>Paid at the counter (Toast).</b> Untick only if the customer will pay later with a payment link.</span></label>
+        <label class="check" id="confirmWrap"><input type="checkbox" id="confirm" required><span>I understand I’ll get a Toast payment link by email, and my order is cancelled if it isn’t paid by 10am the day before pickup.</span></label>
         <p class="err" id="errConfirm"></p>
       </section>
     </div>
@@ -243,7 +247,7 @@ footer{border-top:1px solid var(--line);padding:26px var(--gutter);font-size:12.
       <ul id="sumList"><li class="empty">Nothing yet</li></ul>
       <p class="sum__pick" id="sumPick"></p>
       <div class="sum__total"><span>Total</span><strong id="sumTotal">$0</strong></div>
-      <p class="sum__note" id="sumNote">Paid at pickup.</p>
+      <p class="sum__note" id="sumNote">Paid online with a Toast payment link.</p>
       <button class="btn" type="submit" id="submitBtn">Place pre-order <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
       <p class="err" id="errSubmit" style="color:#f0b7a8"></p>
     </aside>
@@ -258,7 +262,8 @@ footer{border-top:1px solid var(--line);padding:26px var(--gutter);font-size:12.
 <section class="done" id="doneView" hidden aria-live="polite">
   <h2>Thank you!</h2>
   <p id="doneLine">Your sufganiyot pre-order is in.</p>
-  <p>Pick up at 1629 Cambridge St on the day and time you chose. Payment is at pickup.</p>
+  <p id="payLine">We’ll email you a secure Toast payment link shortly. Please pay by 10am the day before pickup, or the order is cancelled.</p>
+  <p>Pick up at 1629 Cambridge St on the day and time you chose.</p>
   <ul class="receipt" id="receipt"></ul>
   <div class="done__actions">
     <a class="btn btn--cal" id="calLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="1.5"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/></svg> Add to Google Calendar</a>
@@ -288,6 +293,17 @@ const ITEMS = [
   {name:'Pink Guava',          price:6.5, img:'assets/hanukkah/side/pink-guava.jpg'},
   {name:'Variety pack',        price:55.5, img:'assets/hanukkah/box.jpg', note:'9 sufganiyot, one of each flavor'}
 ];
+/* Staff "paid in store" mode: sufganiyot.html?store=<key>. The key is checked by the order receiver, not here. */
+const STORE = new URLSearchParams(location.search).get('store') || '';
+if (STORE) {
+  document.getElementById('staffBar').hidden = false;
+  document.getElementById('paidWrap').hidden = false;
+  document.getElementById('confirmWrap').hidden = true;
+  document.getElementById('email').required = false;
+  document.querySelector('label[for="email"]').innerHTML = 'Email <span class="opt">(optional)</span>';
+  document.title = 'Staff · ' + document.title;
+  const robots = document.createElement('meta'); robots.name = 'robots'; robots.content = 'noindex'; document.head.appendChild(robots);
+}
 const qty = ITEMS.map(() => 0);
 const MAX = 200;
 const money = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
@@ -372,7 +388,7 @@ function render() {
   document.getElementById('barTotal').textContent = money(total);
   if (total !== lastTotal) { replay(document.getElementById('sumTotal'), 'bump'); replay(document.getElementById('barTotal'), 'bump'); lastTotal = total; }
   document.getElementById('barCount').textContent = count + (count === 1 ? ' item' : ' items');
-  document.getElementById('sumNote').textContent = hasVariety ? 'Variety packs are not included in this total. Paid at pickup.' : 'Paid at pickup.';
+  document.getElementById('sumNote').textContent = hasVariety ? 'Variety packs are not included in this total. Paid online with a Toast payment link.' : 'Paid online with a Toast payment link.';
   document.getElementById('sumPick').textContent = day ? 'Pickup: ' + day + (timeEl.value ? ', ' + timeEl.value : '') : '';
 }
 
@@ -389,8 +405,9 @@ function check() {
   const name = document.getElementById('name'), phone = document.getElementById('phone'), email = document.getElementById('email');
   if (!name.value.trim()) fail('errName', 'Please enter your name.', name);
   if (phone.value.replace(/\D/g, '').length < 7) fail('errPhone', 'Please enter a phone number.', phone);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) fail('errEmail', 'Please enter a valid email.', email);
-  if (!document.getElementById('confirm').checked) fail('errConfirm', 'Please confirm to place your order.', document.getElementById('confirm'));
+  const em = email.value.trim();
+  if (!(STORE && !em) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) fail('errEmail', 'Please enter a valid email.', email);
+  if (!STORE && !document.getElementById('confirm').checked) fail('errConfirm', 'Please confirm to place your order.', document.getElementById('confirm'));
   const o = DAYS.find(x => x.label === day);
   if (o && Date.now() >= o.closes) fail('errDay', 'Orders for this day closed at 10am the day before. Please choose another day.', daysEl);
   if (first) first.scrollIntoView({behavior:'smooth', block:'center'});
@@ -407,6 +424,7 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
   chosen().forEach(x => { items[x.name] = x.q; });
   const order = {name:v('name'), phone:v('phone'), email:v('email'), type,
                  org: type === 'Event / bulk order' ? v('org') : '', items, day, time: timeEl.value, notes:v('notes')};
+  if (STORE) { order.store = STORE; order.paidInStore = document.getElementById('paidInStore').checked; }
   const fail = msg => {
     setErr('errSubmit', msg); setErr('errConfirm', msg);   /* errSubmit is in the desktop summary, errConfirm shows on phones */
     btns.forEach(b => b.disabled = false);
@@ -415,7 +433,7 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
     /* text/plain keeps this a "simple" request, which Google Apps Script accepts from any website */
     const res = await fetch(ORDERS_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(order)});
     const out = await res.json();
-    if (out.ok) showDone(out.total);
+    if (out.ok) showDone(out.total, out.orderNo, out.paidInStore);
     else fail(out.error || 'We couldn’t place your order. Please try again.');
   } catch (err) {
     fail('We couldn’t send your order. Please check your connection and try again, or call the café.');
@@ -432,20 +450,23 @@ function calendarLink(list, total) {
   const endMin = Number(mm) + 30, endH = h + Math.floor(endMin / 60);
   const end = `202612${pad(d)}T${pad(endH)}${pad(endMin % 60)}00`;
   const details = 'Sufganiyot pre-order:\n' + list.map(x => `${x.q} × ${x.name}`).join('\n') +
-                  `\n\nTotal ${money(total)}, paid at pickup.\nAsaro Bakery & Cafe · (617) 395-3132`;
+                  `\n\nTotal ${money(total)}, paid online with the Toast payment link.\nAsaro Bakery & Cafe · (617) 395-3132`;
   const p = new URLSearchParams({action:'TEMPLATE', text:'Pick up sufganiyot at Asaro Bakery & Cafe',
     dates:`${start}/${end}`, ctz:'America/New_York', details, location:'Asaro Bakery & Cafe, 1629 Cambridge St, Cambridge, MA 02138'});
   return 'https://calendar.google.com/calendar/render?' + p.toString();
 }
 
-function showDone(serverTotal) {
+function showDone(serverTotal, orderNo, paidInStore) {
   const list = chosen();
   const total = typeof serverTotal === 'number' ? serverTotal : list.reduce((s, x) => s + x.price * x.q, 0);
   document.getElementById('receipt').innerHTML =
     list.map(x => `<li><span>${x.q} × ${x.name}</span><span>${x.price ? money(x.price * x.q) : '—'}</span></li>`).join('') +
     `<li><span>Pickup</span><span>${day}, ${timeEl.value}</span></li>` +
-    `<li><span><b>Total, paid at pickup</b></span><span><b>${money(total)}</b></span></li>`;
-  document.getElementById('doneLine').textContent = 'Your sufganiyot pre-order is in, ' + document.getElementById('name').value.trim().split(' ')[0] + '.';
+    `<li><span><b>Total</b></span><span><b>${money(total)}</b></span></li>`;
+  document.getElementById('doneLine').textContent = 'Your sufganiyot pre-order is in, ' + document.getElementById('name').value.trim().split(' ')[0] + '.' + (orderNo ? ' Order #' + orderNo : '');
+  const dd = Number(day.replace(/\D/g, '')) - 1, dl = new Date(Date.UTC(2026, 11, dd, 12)).toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', timeZone:'UTC'});
+  document.getElementById('payLine').textContent = paidInStore ? 'Paid in store — thank you! Show this order number at pickup.'
+    : 'We’ll email you a secure Toast payment link shortly. Please pay by 10am on ' + dl + ', or the order is cancelled.';
   document.getElementById('calLink').href = calendarLink(list, total);
   document.getElementById('orderView').hidden = true;
   document.getElementById('doneView').hidden = false;
