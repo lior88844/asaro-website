@@ -29,12 +29,11 @@ button.done{background:#2f6b3a}
 <body>
 <main class="card">
   <h1>Copy for Toast</h1>
-  <p class="hint">Tap <b>Copy</b>, then paste it into Toast’s AI assistant. Check the invoice it prepares before sending.</p>
+  <p class="hint">Tap <b>Copy</b>, then paste the order details into Toast.</p>
   <pre id="text"></pre>
   <button id="copy" type="button">Copy</button>
   <ol class="steps">
-    <li>Open Toast and the AI assistant.</li>
-    <li>Paste and send.</li>
+    <li>Open Toast and paste the order details.</li>
     <li>Check the items, total and due date, then send the invoice.</li>
     <li>In the orders sheet, tick <b>Invoice sent</b> for this order.</li>
   </ol>
@@ -55,7 +54,7 @@ if (!text) {
       const s = getSelection(); s.removeAllRanges(); s.addRange(r);
       try { ok = document.execCommand('copy'); } catch (e2) {}
     }
-    btn.textContent = ok ? 'Copied ✓ — paste it into Toast' : 'Select the text above and copy it';
+    btn.textContent = ok ? 'Copied ✓ — paste it into Toast, then close this tab' : 'Select the text above and copy it';
     btn.classList.toggle('done', ok);
   });
 }
