@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=19">
+<link rel="stylesheet" href="assets/site.css?v=20">
 <script src="assets/transition.js?v=1" data-enter="no"></script>
 </head>
 <body>
@@ -240,6 +240,21 @@
     </div>
   </div>
 </footer>
+
+<!-- Sufganiyot popup (Hanukkah 2026). It stops showing after Dec 12, 2026, and once closed it stays closed for that visitor for a day. -->
+<div class="sfg" id="sfg" role="dialog" aria-modal="true" aria-labelledby="sfgHead" hidden>
+  <div class="sfg__backdrop" data-close></div>
+  <div class="sfg__card">
+    <button class="sfg__x" type="button" aria-label="Close" data-close><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <div class="sfg__reel"><video muted loop playsinline preload="none" poster="assets/hanukkah/reel-poster.jpg" aria-label="A box of Asaro sufganiyot being filled"><source src="assets/hanukkah/reel.mp4" type="video/mp4"></video></div>
+    <div class="sfg__body">
+      <p class="sfg__kicker">Hanukkah 2026</p>
+      <h2 class="sfg__title" id="sfgHead">Sufganiyot</h2>
+      <p class="sfg__info">Pickup December 4 – 12<br>1629 Cambridge St</p>
+      <a class="btn sfg__cta" href="/sufganiyot">Order your sufganiyot <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+    </div>
+  </div>
+</div>
 
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -613,33 +628,34 @@
 <script>
 /* ── sufganiyot popup: shows a few seconds after the page opens, until Dec 12, 2026; closing it hides it for a day ── */
 (() => {
-  // The Toast pre-order link for sufganiyot. Leave empty to hide every pre-order button, the popup included.
+  // The Toast pre-order link for the hero buttons. Leave empty to hide them. The popup below always links to /sufganiyot.
   const PREORDER = '';
   document.querySelectorAll('[data-preorder]').forEach(a => { if (PREORDER) { a.href = PREORDER; a.hidden = false; } else a.remove(); });
   document.querySelectorAll('[data-preorder-text]').forEach(a => { if (PREORDER) a.href = PREORDER; });
   const box = document.getElementById('sfg'); if (!box) return;
-  if (!PREORDER) { box.remove(); return; }
-  box.querySelector('.sfg__cta').href = PREORDER; box.querySelector('.sfg__cta').target = '_blank';
+  const cta = box.querySelector('.sfg__cta'), vid = box.querySelector('video');
   const KEY = 'asaro-sfg-closed', DAY = 864e5;
   const end = new Date('2026-12-13T00:00:00-05:00');                  // pickup ends Dec 12 (Cambridge time)
   if (Date.now() >= end) { box.remove(); return; }
   let closedAt = 0; try { closedAt = +localStorage.getItem(KEY) || 0; } catch (e) {}
   if (Date.now() - closedAt < DAY) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let last = null;
   const open = () => {
     last = document.activeElement; box.hidden = false;
+    if (!still) { vid.preload = 'auto'; vid.play().catch(() => {}); }
     requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('is-on')));
-    box.querySelector('.sfg__cta').focus({ preventScroll: true });
+    cta.focus({ preventScroll: true });
     document.addEventListener('keydown', onKey);
   };
   const close = () => {
     box.classList.remove('is-on'); try { localStorage.setItem(KEY, Date.now()); } catch (e) {}
     document.removeEventListener('keydown', onKey);
-    setTimeout(() => { box.hidden = true; last?.focus?.({ preventScroll: true }); }, 500);
+    setTimeout(() => { box.hidden = true; vid.pause(); last?.focus?.({ preventScroll: true }); }, 500);
   };
   const onKey = e => { if (e.key === 'Escape') close(); };
   box.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
-  box.querySelector('.sfg__cta').addEventListener('click', () => { try { localStorage.setItem(KEY, Date.now()); } catch (e) {} setTimeout(close, 300); });
+  cta.addEventListener('click', () => { try { localStorage.setItem(KEY, Date.now()); } catch (e) {} });
   setTimeout(open, 3200);                                              // after the opening curtain and logo
 })();
 </script>
