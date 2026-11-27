@@ -202,7 +202,7 @@ footer{border-top:1px solid var(--line);padding:26px var(--gutter);font-size:12.
       <ul class="facts">
         <li><b>Pickup</b><span>In store, December 4–12<br>8am – 4pm</span></li>
         <li><b>Order by</b><span>10am the day before pickup</span></li>
-        <li><b>Payment</b><span>Online, by the Toast payment link we email you<br>Pay by 10am the day before pickup</span></li>
+        <li><b>Payment</b><span>Online, by a Toast payment link we email you within 24 hours<br>Pay by 10am the day before pickup</span></li>
         <li><b>Where</b><span>1629 Cambridge St, Cambridge, MA</span></li>
       </ul>
     </div>
@@ -246,7 +246,7 @@ footer{border-top:1px solid var(--line);padding:26px var(--gutter);font-size:12.
         <div class="field" id="orgField" hidden><label for="org">Organization or event name <span class="opt">(optional)</span></label><input type="text" id="org" autocomplete="organization"></div>
         <div class="field"><label for="notes">Notes or allergies <span class="opt">(optional)</span></label><textarea id="notes"></textarea></div>
         <label class="check staffonly" id="paidWrap" hidden><input type="checkbox" id="paidInStore" checked><span><b>Paid at the counter (Toast).</b> Untick only if the customer will pay later with a payment link.</span></label>
-        <label class="check" id="confirmWrap"><input type="checkbox" id="confirm" required><span>I understand I’ll get a Toast payment link by email. Payment is due by 10am the day before pickup — unpaid orders aren’t guaranteed.</span></label>
+        <label class="check" id="confirmWrap"><input type="checkbox" id="confirm" required><span>I understand I’ll get a Toast payment link by email within 24 hours. Payment is due by 10am the day before pickup — unpaid orders aren’t guaranteed.</span></label>
         <p class="err" id="errConfirm"></p>
       </section>
     </div>
@@ -271,7 +271,7 @@ footer{border-top:1px solid var(--line);padding:26px var(--gutter);font-size:12.
 <section class="done" id="doneView" hidden aria-live="polite">
   <h2>Thank you!</h2>
   <p id="doneLine">Your sufganiyot pre-order is in.</p>
-  <p id="payLine">We’ll email you a secure Toast payment link shortly. Please pay by 10am the day before pickup. Unpaid orders aren’t guaranteed.</p>
+  <p id="payLine">We’ll email you a secure Toast payment link within the next 24 hours. Please pay by 10am the day before pickup. Unpaid orders aren’t guaranteed.</p>
   <p id="pickLine">Pick up at 1629 Cambridge St on the day and time you chose.</p>
   <ul class="receipt" id="receipt"></ul>
   <div class="done__actions">
@@ -489,14 +489,14 @@ function showDone(serverTotal, orderNo, paidInStore) {
   document.getElementById('doneLine').textContent = 'Your sufganiyot pre-order is in, ' + document.getElementById('name').value.trim().split(' ')[0] + '.' + (orderNo ? ' Order #' + orderNo : '');
   const dd = Number(day.replace(/\D/g, '')) - 1, dl = new Date(Date.UTC(2026, 11, dd, 12)).toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', timeZone:'UTC'});
   document.getElementById('payLine').textContent = paidInStore ? 'Paid in store — thank you! Show this order number at pickup.'
-    : 'We’ll email you a secure Toast payment link shortly. Please pay by 10am on ' + dl + '. Unpaid orders aren’t guaranteed.';
+    : 'We’ll email you a secure Toast payment link within the next 24 hours. Please pay by 10am on ' + dl + '. Unpaid orders aren’t guaranteed.';
   document.getElementById('calLink').href = calendarLink(list, total);
   if (STORE) {
     const full = document.getElementById('name').value.trim();
     document.querySelector('#doneView h2').textContent = 'Order saved';
     document.getElementById('doneLine').textContent = 'Counter order for ' + full + ' is saved.' + (orderNo ? ' Order #' + orderNo : '');
     document.getElementById('payLine').textContent = paidInStore ? 'Marked paid at the counter. Give the customer the order number for pickup.'
-      : 'Not paid yet: the customer will get a Toast payment link by email and must pay by 10am on ' + dl + '. If not, it’s flagged NOT PAID in the sheet.';
+      : 'Not paid yet: the customer will get a Toast payment link by email within 24 hours and must pay by 10am on ' + dl + '. If not, it’s flagged NOT PAID in the sheet.';
     document.getElementById('pickLine').textContent = 'Pickup at the counter on the day and time below.';
     document.getElementById('calLink').hidden = true;
     const back = document.getElementById('doneBack'); back.textContent = 'New counter order'; back.href = location.pathname + location.search;
