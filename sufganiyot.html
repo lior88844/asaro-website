@@ -204,9 +204,9 @@ footer{border-top:1px solid var(--line);padding:26px var(--gutter);font-size:12.
     <div class="hero__text">
       <h1>Hanukkah <em>sufganiyot</em></h1>
       <ul class="facts">
-        <li><b>Pickup</b><span>In store, December 4–12<br>8am – 4pm</span></li>
+        <li><b>Pickup</b><span>Pick up at Asaro Cafe in Cambridge<br>December 4–12, 8am – 4pm</span></li>
         <li><b>Order by</b><span>10am the day before pickup</span></li>
-        <li><b>Payment</b><span>Online, by a Toast payment link we email you within 24 hours<br>Pay by 10am the day before pickup</span></li>
+        <li><b>Payment</b><span>Pay to secure your order<br>Toast payment link emailed within 24 hours<br>Pay by 10am the day before pickup</span></li>
         <li><b>Where</b><span>1629 Cambridge St, Cambridge, MA</span></li>
       </ul>
     </div>
@@ -266,8 +266,8 @@ footer{border-top:1px solid var(--line);padding:26px var(--gutter);font-size:12.
 <section class="done" id="doneView" hidden aria-live="polite">
   <h2>Thank you!</h2>
   <p id="doneLine">Your sufganiyot pre-order is in.</p>
-  <p id="payLine">We’ll email you a secure Toast payment link within the next 24 hours. Please pay by 10am the day before pickup. Unpaid orders aren’t guaranteed.</p>
-  <p id="pickLine">Pick up at 1629 Cambridge St on the day and time you chose.</p>
+  <p id="payLine">Pay to secure your order: we’ll email you a secure Toast payment link within the next 24 hours. Please pay by 10am the day before pickup.</p>
+  <p id="pickLine">Pick up at Asaro Cafe in Cambridge on the day and time you chose.</p>
   <ul class="receipt" id="receipt"></ul>
   <div class="done__actions">
     <a class="btn btn--cal" id="calLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="1.5"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/></svg> Add to Google Calendar</a>
@@ -477,7 +477,7 @@ function showDone(serverTotal, orderNo, paidInStore) {
   document.getElementById('doneLine').textContent = 'Your sufganiyot pre-order is in, ' + document.getElementById('name').value.trim().split(' ')[0] + '.' + (orderNo ? ' Order #' + orderNo : '');
   const dd = Number(day.replace(/\D/g, '')) - 1, dl = new Date(Date.UTC(2026, 11, dd, 12)).toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', timeZone:'UTC'});
   document.getElementById('payLine').textContent = paidInStore ? 'Paid in store — thank you! Show this order number at pickup.'
-    : 'We’ll email you a secure Toast payment link within the next 24 hours. Please pay by 10am on ' + dl + '. Unpaid orders aren’t guaranteed.';
+    : 'Pay to secure your order: we’ll email you a secure Toast payment link within the next 24 hours. Please pay by 10am on ' + dl + '.';
   document.getElementById('calLink').href = calendarLink(list, total);
   if (STORE) {
     const full = document.getElementById('name').value.trim();
