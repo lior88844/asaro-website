@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Copy for Toast — Asaro</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--kraft:#c39769;--black:#111;--cream:#f5efe6;--ease:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--kraft);color:var(--black);font-family:"Jost",system-ui,sans-serif;min-height:100svh;display:flex;align-items:flex-start;justify-content:center;padding:clamp(20px,5vw,56px) 16px}
+.card{width:min(680px,100%)}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(34px,6vw,52px);line-height:1;margin-bottom:10px}
+p.hint{font-size:15px;margin-bottom:18px}
+pre{white-space:pre-wrap;word-break:break-word;font-family:Menlo,Consolas,monospace;font-size:14px;line-height:1.55;background:var(--cream);border-radius:10px;padding:18px 20px;margin-bottom:18px;box-shadow:0 8px 24px rgba(17,17,17,.15)}
+button{width:100%;border:0;border-radius:999px;background:var(--black);color:var(--cream);font:inherit;font-size:14px;letter-spacing:.2em;text-transform:uppercase;padding:18px 24px;cursor:pointer;transition:background .3s var(--ease),transform .2s var(--ease)}
+button:hover{background:#2a2621}
+button:active{transform:scale(.98)}
+button.done{background:#2f6b3a}
+.steps{margin-top:22px;padding-left:22px;font-size:14px;line-height:1.7}
+.empty{font-size:16px}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Copy for Toast</h1>
+  <p class="hint">Tap <b>Copy</b>, then paste it into Toast’s AI assistant. Check the invoice it prepares before sending.</p>
+  <pre id="text"></pre>
+  <button id="copy" type="button">Copy</button>
+  <ol class="steps">
+    <li>Open Toast and the AI assistant.</li>
+    <li>Paste and send.</li>
+    <li>Check the items, total and due date, then send the invoice.</li>
+    <li>In the orders sheet, tick <b>Invoice sent</b> for this order.</li>
+  </ol>
+</main>
+<script>
+/* The text arrives in the link after "#", which browsers never send to the server. */
+const pre = document.getElementById('text'), btn = document.getElementById('copy');
+let text = '';
+try { text = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+if (!text) {
+  document.querySelector('.card').innerHTML = '<h1>Nothing to copy</h1><p class="empty">Open this page from the “Copy for Toast” button in a new-order email.</p>';
+} else {
+  pre.textContent = text;
+  btn.addEventListener('click', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(pre);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+    }
+    btn.textContent = ok ? 'Copied ✓ — paste it into Toast' : 'Select the text above and copy it';
+    btn.classList.toggle('done', ok);
+  });
+}
+</script>
+</body>
+</html>
