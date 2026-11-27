@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sufganiyot Pre-Order — Asaro Bakery &amp; Cafe</title>
-<meta name="description" content="Pre-order sufganiyot from Asaro Bakery & Cafe, 1629 Cambridge St, Cambridge, MA. Pickup in store December 4–12, 7am – 5pm. Pay online with a Toast payment link before pickup.">
+<meta name="description" content="Pre-order sufganiyot from Asaro Bakery & Cafe, 1629 Cambridge St, Cambridge, MA. Pickup in store December 4–12, 8am – 4pm. Pay online with a Toast payment link before pickup.">
 <meta name="theme-color" content="#c39769">
 <meta property="og:title" content="Sufganiyot Pre-Order — Asaro Bakery & Cafe">
-<meta property="og:description" content="Pickup in store December 4–12, 7am – 5pm. Pay online before pickup.">
+<meta property="og:description" content="Pickup in store December 4–12, 8am – 4pm. Pay online before pickup.">
 <meta property="og:image" content="assets/hanukkah/box.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -191,7 +191,7 @@ footer{border-top:1px solid var(--line);padding:26px var(--gutter);font-size:12.
     <div class="hero__text">
       <h1>Hanukkah <em>sufganiyot</em></h1>
       <ul class="facts">
-        <li><b>Pickup</b><span>In store, December 4–12<br>7am – 5pm</span></li>
+        <li><b>Pickup</b><span>In store, December 4–12<br>8am – 4pm</span></li>
         <li><b>Order by</b><span>10am the day before pickup</span></li>
         <li><b>Payment</b><span>Online, by the Toast payment link we email you<br>Pay by 10am the day before pickup</span></li>
         <li><b>Where</b><span>1629 Cambridge St, Cambridge, MA</span></li>
@@ -355,9 +355,10 @@ DAYS.forEach(o => {
   daysEl.appendChild(b);
 });
 
-/* --- pickup times, 7:00 AM – 4:30 PM --- */
+/* --- pickup times, 8:00 AM – 4:00 PM --- */
 const timeEl = document.getElementById('time');
-for (let h = 7; h < 17; h++) for (const m of [0, 30]) {
+for (let h = 8; h <= 16; h++) for (const m of [0, 30]) {
+  if (h === 16 && m) continue;                       /* last pickup 4:00 PM */
   const t = (h > 12 ? h - 12 : h) + ':' + (m ? '30' : '00') + (h < 12 ? ' AM' : ' PM');
   timeEl.add(new Option(t, t));
 }
