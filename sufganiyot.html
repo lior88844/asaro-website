@@ -236,15 +236,6 @@ footer{border-top:1px solid var(--line);padding:26px var(--gutter);font-size:12.
           <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" autocomplete="tel" required><p class="err" id="errPhone"></p></div>
         </div>
         <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="email" required><p class="err" id="errEmail"></p></div>
-        <div class="field">
-          <span class="label">Order type</span>
-          <div class="seg" id="type" role="group" aria-label="Order type">
-            <button type="button" aria-pressed="true" data-v="Personal pre-order">Personal pre-order</button>
-            <button type="button" aria-pressed="false" data-v="Event / bulk order">Event / bulk order</button>
-          </div>
-        </div>
-        <div class="field" id="orgField" hidden><label for="org">Organization or event name <span class="opt">(optional)</span></label><input type="text" id="org" autocomplete="organization"></div>
-        <div class="field"><label for="notes">Notes or allergies <span class="opt">(optional)</span></label><textarea id="notes"></textarea></div>
         <label class="check staffonly" id="paidWrap" hidden><input type="checkbox" id="paidInStore" checked><span><b>Paid at the counter (Toast).</b> Untick only if the customer will pay later with a payment link.</span></label>
         <label class="check" id="confirmWrap"><input type="checkbox" id="confirm" required><span>I understand I’ll get a Toast payment link by email within 24 hours. Payment is due by 10am the day before pickup — unpaid orders aren’t guaranteed.</span></label>
         <p class="err" id="errConfirm"></p>
@@ -384,14 +375,6 @@ for (let h = 8; h <= 16; h++) for (const m of [0, 30]) {
 }
 timeEl.addEventListener('change', () => { setErr('errTime', ''); render(); });
 
-/* --- order type --- */
-let type = 'Personal pre-order';
-document.querySelectorAll('#type button').forEach(b => b.addEventListener('click', () => {
-  type = b.dataset.v;
-  document.querySelectorAll('#type button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  document.getElementById('orgField').hidden = type !== 'Event / bulk order';
-}));
-
 /* --- summary --- */
 function chosen() { return ITEMS.map((it, i) => ({...it, q: qty[i]})).filter(x => x.q > 0); }
 /* restart a one-shot CSS animation */
@@ -445,8 +428,7 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
   const v = id => document.getElementById(id).value.trim();
   const items = {};
   chosen().forEach(x => { items[x.name] = x.q; });
-  const order = {name:v('name'), phone:v('phone'), email:v('email'), type,
-                 org: type === 'Event / bulk order' ? v('org') : '', items, day, time: timeEl.value, notes:v('notes')};
+  const order = {name:v('name'), phone:v('phone'), email:v('email'), items, day, time: timeEl.value};
   if (STORE) { order.store = STORE; order.paidInStore = document.getElementById('paidInStore').checked; }
   const fail = msg => {
     setErr('errSubmit', msg); setErr('errConfirm', msg);   /* errSubmit is in the desktop summary, errConfirm shows on phones */
