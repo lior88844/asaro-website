@@ -108,7 +108,7 @@ body.staff .hero{grid-template-columns:1fr}
 body.staff .sum{background:#2f6b3a}
 body.staff .bar{background:#2f6b3a}
 body.staff .staffonly{border:2px solid #2f6b3a;border-radius:8px;padding:14px 16px;background:rgba(47,107,58,.1)}
-.staffbar[hidden],.staffonly[hidden],#confirmWrap[hidden]{display:none}
+.staffbar[hidden],.staffonly[hidden],#confirmWrap[hidden],#calLink[hidden]{display:none}
 .invalid{border-color:var(--err)!important}
 
 /* summary */
@@ -272,11 +272,11 @@ footer{border-top:1px solid var(--line);padding:26px var(--gutter);font-size:12.
   <h2>Thank you!</h2>
   <p id="doneLine">Your sufganiyot pre-order is in.</p>
   <p id="payLine">We’ll email you a secure Toast payment link shortly. Please pay by 10am the day before pickup, or the order is cancelled.</p>
-  <p>Pick up at 1629 Cambridge St on the day and time you chose.</p>
+  <p id="pickLine">Pick up at 1629 Cambridge St on the day and time you chose.</p>
   <ul class="receipt" id="receipt"></ul>
   <div class="done__actions">
     <a class="btn btn--cal" id="calLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="1.5"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/></svg> Add to Google Calendar</a>
-    <a class="btn" href="/">Back to Asaro</a>
+    <a class="btn" id="doneBack" href="/">Back to Asaro</a>
   </div>
 </section>
 
@@ -309,7 +309,11 @@ if (STORE) {
   document.getElementById('paidWrap').hidden = false;
   document.getElementById('confirmWrap').hidden = true;
   document.getElementById('email').required = false;
-  document.querySelector('label[for="email"]').innerHTML = 'Email <span class="opt">(optional)</span>';
+  document.querySelector('label[for="email"]').innerHTML = 'Customer email <span class="opt">(optional if paid at the counter)</span>';
+  document.querySelector('label[for="name"]').textContent = 'Customer full name';
+  document.querySelector('label[for="phone"]').textContent = 'Customer phone';
+  document.getElementById('h1').textContent = 'Choose sufganiyot';
+  document.getElementById('h3').textContent = 'Customer details';
   document.title = 'Staff · Counter order — Asaro';
   document.body.classList.add('staff');
   document.querySelector('.hero h1').innerHTML = 'Counter <em>order</em>';
@@ -421,7 +425,7 @@ function check() {
   if (!day) fail('errDay', 'Choose a pickup day.', daysEl);
   if (!timeEl.value) fail('errTime', 'Choose a pickup time.', timeEl);
   const name = document.getElementById('name'), phone = document.getElementById('phone'), email = document.getElementById('email');
-  if (!name.value.trim()) fail('errName', 'Please enter your name.', name);
+  if (!name.value.trim()) fail('errName', STORE ? 'Please enter the customer’s name.' : 'Please enter your name.', name);
   if (phone.value.replace(/\D/g, '').length < 7) fail('errPhone', 'Please enter a phone number.', phone);
   const em = email.value.trim();
   const paidNow = STORE && document.getElementById('paidInStore').checked;
@@ -487,6 +491,16 @@ function showDone(serverTotal, orderNo, paidInStore) {
   document.getElementById('payLine').textContent = paidInStore ? 'Paid in store — thank you! Show this order number at pickup.'
     : 'We’ll email you a secure Toast payment link shortly. Please pay by 10am on ' + dl + ', or the order is cancelled.';
   document.getElementById('calLink').href = calendarLink(list, total);
+  if (STORE) {
+    const full = document.getElementById('name').value.trim();
+    document.querySelector('#doneView h2').textContent = 'Order saved';
+    document.getElementById('doneLine').textContent = 'Counter order for ' + full + ' is saved.' + (orderNo ? ' Order #' + orderNo : '');
+    document.getElementById('payLine').textContent = paidInStore ? 'Marked paid at the counter. Give the customer the order number for pickup.'
+      : 'Not paid yet: the customer will get a Toast payment link by email and must pay by 10am on ' + dl + ', or the order is cancelled.';
+    document.getElementById('pickLine').textContent = 'Pickup at the counter on the day and time below.';
+    document.getElementById('calLink').hidden = true;
+    const back = document.getElementById('doneBack'); back.textContent = 'New counter order'; back.href = location.pathname + location.search;
+  }
   document.getElementById('orderView').hidden = true;
   document.getElementById('doneView').hidden = false;
   document.querySelectorAll('#receipt li').forEach((li, n) => li.style.setProperty('--i', n));
