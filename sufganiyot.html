@@ -100,7 +100,14 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .check input{width:20px;height:20px;accent-color:#111;margin-top:2px;flex:none}
 .err{color:var(--err);font-size:13.5px;margin-top:6px;min-height:0}
 .err:empty{display:none}
-.staffbar{background:#111;color:#f5efe6;text-align:center;padding:10px 16px;font-size:12px;letter-spacing:.18em}
+.staffbar{position:sticky;top:0;z-index:30;background:#2f6b3a;color:#f5efe6;text-align:center;padding:12px 16px;font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 2px 10px rgba(17,17,17,.2)}
+.staffbar small{display:block;font-size:11px;font-weight:400;letter-spacing:.12em;opacity:.85;margin-top:2px}
+body.staff{box-shadow:inset 0 0 0 6px #2f6b3a}
+body.staff .hero__photo,body.staff .back{display:none}
+body.staff .hero{grid-template-columns:1fr}
+body.staff .sum{background:#2f6b3a}
+body.staff .bar{background:#2f6b3a}
+body.staff .staffonly{border:2px solid #2f6b3a;border-radius:8px;padding:14px 16px;background:rgba(47,107,58,.1)}
 .staffbar[hidden],.staffonly[hidden],#confirmWrap[hidden]{display:none}
 .invalid{border-color:var(--err)!important}
 
@@ -174,13 +181,14 @@ footer{border-top:1px solid var(--line);padding:26px var(--gutter);font-size:12.
 .done.in h2,.done.in p,.done.in .receipt li,.done.in .done__actions{opacity:0;animation:rise .8s var(--ease) forwards}
 .done.in p{animation-delay:.12s}.done.in .receipt li{animation-delay:calc(.22s + var(--i,0) * .06s)}.done.in .done__actions{animation-delay:.6s}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}.done.in *{opacity:1!important}}
+#barTotal,#sumTotal{white-space:nowrap}
 .tax{font-size:.62em;font-weight:500;letter-spacing:.08em;opacity:.75;white-space:nowrap}
 </style>
 <script src="assets/transition.js?v=1"></script>
 </head>
 <body>
 
-<div class="staffbar" id="staffBar" hidden>Staff · in-store order — email is optional</div>
+<div class="staffbar" id="staffBar" role="status" hidden>Staff only · counter order<small>Not the customer link — orders made here can be marked paid in store</small></div>
 <header class="top">
   <a href="/" aria-label="Asaro Bakery &amp; Cafe — home"><img src="assets/logo-oak.svg" alt="Asaro Bakery &amp; Cafe" width="108" height="32"></a>
   <a class="back" href="/">← Back to site</a>
@@ -302,7 +310,14 @@ if (STORE) {
   document.getElementById('confirmWrap').hidden = true;
   document.getElementById('email').required = false;
   document.querySelector('label[for="email"]').innerHTML = 'Email <span class="opt">(optional)</span>';
-  document.title = 'Staff · ' + document.title;
+  document.title = 'Staff · Counter order — Asaro';
+  document.body.classList.add('staff');
+  document.querySelector('.hero h1').innerHTML = 'Counter <em>order</em>';
+  const pay = [...document.querySelectorAll('.facts li')].find(li => /payment/i.test(li.textContent));
+  if (pay) pay.querySelector('span').innerHTML = 'Customer pays at the counter in Toast<br>Then tick “Paid at the counter” below';
+  document.querySelector('.sum h3').textContent = 'Counter order';
+  document.querySelectorAll('button[type="submit"]').forEach(b => b.firstChild.textContent = 'Save counter order ');
+  document.getElementById('paidInStore').addEventListener('change', () => render());
   const robots = document.createElement('meta'); robots.name = 'robots'; robots.content = 'noindex'; document.head.appendChild(robots);
 }
 const qty = ITEMS.map(() => 0);
@@ -390,7 +405,8 @@ function render() {
   document.getElementById('barTotal').innerHTML = money(total) + ' <span class="tax">+ tax</span>';
   if (total !== lastTotal) { replay(document.getElementById('sumTotal'), 'bump'); replay(document.getElementById('barTotal'), 'bump'); lastTotal = total; }
   document.getElementById('barCount').textContent = count + (count === 1 ? ' item' : ' items');
-  document.getElementById('sumNote').textContent = hasVariety ? 'Variety packs are not included in this total. Paid online with a Toast payment link.' : 'Paid online with a Toast payment link.';
+  const payNote = STORE ? (document.getElementById('paidInStore').checked ? 'Paid at the counter.' : 'Not paid yet: a Toast payment link will be emailed.') : 'Paid online with a Toast payment link.';
+  document.getElementById('sumNote').textContent = (hasVariety ? 'Variety packs are not included in this total. ' : '') + payNote;
   document.getElementById('sumPick').textContent = day ? 'Pickup: ' + day + (timeEl.value ? ', ' + timeEl.value : '') : '';
 }
 
@@ -408,7 +424,8 @@ function check() {
   if (!name.value.trim()) fail('errName', 'Please enter your name.', name);
   if (phone.value.replace(/\D/g, '').length < 7) fail('errPhone', 'Please enter a phone number.', phone);
   const em = email.value.trim();
-  if (!(STORE && !em) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) fail('errEmail', 'Please enter a valid email.', email);
+  const paidNow = STORE && document.getElementById('paidInStore').checked;
+  if (!(paidNow && !em) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) fail('errEmail', STORE ? 'Email is needed to send the payment link (or tick “Paid at the counter”).' : 'Please enter a valid email.', email);
   if (!STORE && !document.getElementById('confirm').checked) fail('errConfirm', 'Please confirm to place your order.', document.getElementById('confirm'));
   const o = DAYS.find(x => x.label === day);
   if (o && Date.now() >= o.closes) fail('errDay', 'Orders for this day closed at 10am the day before. Please choose another day.', daysEl);
