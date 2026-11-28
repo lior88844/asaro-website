@@ -107,6 +107,7 @@ body.staff .hero__photo,body.staff .back{display:none}
 body.staff .hero{grid-template-columns:1fr}
 body.staff .sum{background:#2f6b3a}
 body.staff .bar{background:#2f6b3a}
+.staffloc[hidden]{display:none}
 body.staff .bar__info{display:none}
 body.staff .sum__total{display:none}
 body.staff .sum{top:calc(var(--staffbar-h,64px) + 20px)}
@@ -228,6 +229,14 @@ footer{border-top:1px solid var(--line);padding:26px var(--gutter);font-size:12.
         <span class="label" id="dayLabel">Day</span>
         <div class="days" id="days" role="group" aria-labelledby="dayLabel"></div>
         <p class="err" id="errDay"></p>
+        <div class="field staffloc" id="locWrap" hidden>
+          <span class="label" id="locLabel">Pickup location</span>
+          <div class="seg" id="loc" role="group" aria-labelledby="locLabel">
+            <button type="button" aria-pressed="false" data-v="Cambridge">Cambridge</button>
+            <button type="button" aria-pressed="false" data-v="Newton">Newton</button>
+          </div>
+          <p class="err" id="errLoc"></p>
+        </div>
         <div class="field">
           <label for="time">Time</label>
           <select id="time" required><option value="">Choose a time</option></select>
@@ -301,9 +310,16 @@ const ITEMS = [
 ];
 /* Staff "paid in store" mode: sufganiyot.html?store=<key>. The key is checked by the order receiver, not here. */
 const STORE = new URLSearchParams(location.search).get('store') || '';
+let pickupLoc = '';   // staff only: Cambridge or Newton
 if (STORE) {
   document.getElementById('staffBar').hidden = false;
   document.getElementById('paidWrap').hidden = false;
+  document.getElementById('locWrap').hidden = false;
+  document.querySelectorAll('#loc button').forEach(b => b.addEventListener('click', () => {
+    pickupLoc = b.dataset.v;
+    document.querySelectorAll('#loc button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    setErr('errLoc', ''); render();
+  }));
   document.getElementById('confirmWrap').hidden = true;
   document.getElementById('email').required = false;
   document.querySelector('label[for="email"]').innerHTML = 'Customer email <span class="opt">(optional if paid at the counter)</span>';
@@ -402,7 +418,7 @@ function render() {
   document.getElementById('barCount').textContent = count + (count === 1 ? ' item' : ' items');
   const payNote = STORE ? (document.getElementById('paidInStore').checked ? 'Paid at the counter.' : 'Not paid yet: a Toast payment link will be emailed.') : 'Paid online with a Toast payment link.';
   document.getElementById('sumNote').textContent = (hasVariety ? 'Variety packs are not included in this total. ' : '') + payNote;
-  document.getElementById('sumPick').textContent = day ? 'Pickup: ' + day + (timeEl.value ? ', ' + timeEl.value : '') : '';
+  document.getElementById('sumPick').textContent = day ? 'Pickup: ' + day + (timeEl.value ? ', ' + timeEl.value : '') + (pickupLoc ? ' · ' + pickupLoc : '') : (pickupLoc ? 'Pickup: ' + pickupLoc : '');
 }
 
 /* --- validation + submit --- */
@@ -411,9 +427,10 @@ function check() {
   let first = null;
   const fail = (id, msg, el) => { setErr(id, msg); if (el) el.classList.add('invalid'); first = first || el || document.getElementById(id); };
   ['name','phone','email'].forEach(k => document.getElementById(k).classList.remove('invalid'));
-  ['errItems','errDay','errTime','errName','errPhone','errEmail','errConfirm','errSubmit'].forEach(id => setErr(id, ''));
+  ['errItems','errDay','errLoc','errTime','errName','errPhone','errEmail','errConfirm','errSubmit'].forEach(id => setErr(id, ''));
   if (!chosen().length) fail('errItems', 'Add at least one item.', menu);
   if (!day) fail('errDay', 'Choose a pickup day.', daysEl);
+  if (STORE && !pickupLoc) fail('errLoc', 'Choose Cambridge or Newton.', document.getElementById('loc'));
   if (!timeEl.value) fail('errTime', 'Choose a pickup time.', timeEl);
   const name = document.getElementById('name'), phone = document.getElementById('phone'), email = document.getElementById('email');
   if (!name.value.trim()) fail('errName', STORE ? 'Please enter the customer’s name.' : 'Please enter your name.', name);
@@ -437,7 +454,7 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
   const items = {};
   chosen().forEach(x => { items[x.name] = x.q; });
   const order = {name:v('name'), phone:v('phone'), email:v('email'), items, day, time: timeEl.value};
-  if (STORE) { order.store = STORE; order.paidInStore = document.getElementById('paidInStore').checked; }
+  if (STORE) { order.store = STORE; order.paidInStore = document.getElementById('paidInStore').checked; order.location = pickupLoc; }
   const fail = msg => {
     setErr('errSubmit', msg); setErr('errConfirm', msg);   /* errSubmit is in the desktop summary, errConfirm shows on phones */
     btns.forEach(b => b.disabled = false);
@@ -475,6 +492,7 @@ function showDone(serverTotal, orderNo, paidInStore) {
   document.getElementById('receipt').innerHTML =
     list.map(x => `<li><span>${x.q} × ${x.name}</span><span>${x.price ? money(x.price * x.q) : '—'}</span></li>`).join('') +
     `<li><span>Pickup</span><span>${day}, ${timeEl.value}</span></li>` +
+    (pickupLoc ? `<li><span>Location</span><span><b>${pickupLoc}</b></span></li>` : '') +
     `<li><span><b>Total</b></span><span><b>${money(total)}</b> <span class="tax">+ tax</span></span></li>`;
   document.getElementById('doneLine').textContent = 'Your sufganiyot pre-order is in, ' + document.getElementById('name').value.trim().split(' ')[0] + '.' + (orderNo ? ' Order #' + orderNo : '');
   const dd = Number(day.replace(/\D/g, '')) - 1, dl = new Date(Date.UTC(2026, 11, dd, 12)).toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', timeZone:'UTC'});
@@ -487,7 +505,7 @@ function showDone(serverTotal, orderNo, paidInStore) {
     document.getElementById('doneLine').textContent = 'Counter order for ' + full + ' is saved.' + (orderNo ? ' Order #' + orderNo : '');
     document.getElementById('payLine').textContent = paidInStore ? 'Marked paid at the counter. Give the customer the order number for pickup.'
       : 'Not paid yet: the customer will get a Toast payment link by email within 24 hours and must pay by 10am on ' + dl + '. If not, it’s flagged NOT PAID in the sheet.';
-    document.getElementById('pickLine').textContent = 'Pickup at the counter on the day and time below.';
+    document.getElementById('pickLine').textContent = 'Pickup in ' + pickupLoc + ' on the day and time below.';
     document.getElementById('calLink').hidden = true;
     const back = document.getElementById('doneBack'); back.textContent = 'New counter order'; back.href = location.pathname + location.search;
   }
