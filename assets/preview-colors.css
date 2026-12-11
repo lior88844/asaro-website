@@ -1,0 +1,14 @@
+/* Color preview for Jason (not linked from the site): cream #f8f4ed as a second background, charcoal #2c2c2c for the dark parts */
+:root{--cream:#f8f4ed;--ink:#f8f4ed}
+/* cream sections: the intro and the menu */
+main > section.intro,main > section.menu{background:#f8f4ed}
+main > section.menu .half__text{background:#f8f4ed}
+main > section.intro + section,main > section.menu + section{border-top-color:transparent}
+/* charcoal instead of black for the dark parts */
+main > section.toast{background:#2c2c2c;--ink:#2c2c2c}
+.curtain,.hx__cover,main > section.cafe.slides{background:#2c2c2c}
+.btn--cream{background:#f8f4ed;color:#2c2c2c}
+.btn--ghost:hover{background:#f8f4ed;color:#2c2c2c;border-color:#f8f4ed}
+.toast__big:hover .toast__arrow{color:#2c2c2c}
+.btn--ink:hover{background:#2c2c2c;color:#f8f4ed}
+.tab[aria-selected="true"]{color:#f8f4ed}
