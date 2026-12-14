@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=29">
+<link rel="stylesheet" href="assets/site.css?v=30">
 <script src="assets/transition.js?v=1" data-enter="no"></script>
 </head>
 <body>
@@ -581,7 +581,10 @@
   };
   let t = false;
   addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { frame(); t = false; }); } }, { passive: true });
-  addEventListener('resize', frame); frame();
+  // the photo stays put once it fills the screen, and the sections below slide up over it
+  const hx = cover.closest('.hx');
+  const stick = () => hx && hx.style.setProperty('--hx-stick', -(cover.offsetTop) + 'px');
+  addEventListener('resize', () => { stick(); frame(); }); addEventListener('load', stick); stick(); frame();
 })();
 </script>
 </body>

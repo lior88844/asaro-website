@@ -776,3 +776,9 @@ main > section.cafe.slides{padding:0!important;border-top:0;height:100svh;overfl
 /* top-bar buttons (Pre-order Sufganiyot and Order): dark with light text on hover, on dark and light sections */
 .nav[data-on] .nav__right a.nav__btn:hover{background:#111111;border-color:#111111;color:#f5efe6}
 .nav[data-on="dark"] .nav__right a.nav__btn:hover{background:#2a2621;border-color:#f5efe6;color:#f5efe6}
+
+/* the top photo stays pinned once it fills the screen; the sections below glide up over it */
+main > section.hx{position:sticky;top:var(--hx-stick,0);z-index:0}
+main > section:not(.hx){position:relative;z-index:1;background-color:var(--bg)}
+main > section.toast,main > section.cafe.slides{background-color:#111111}
+@media (prefers-reduced-motion:reduce){main > section.hx{position:relative;top:auto}}
