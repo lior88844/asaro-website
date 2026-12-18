@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asaro Bakery &amp; Cafe — Cambridge, MA</title>
+<meta name="description" content="Start your day with our freshly baked pastries, including buttery croissants, flaky danishes, and our signature sourdough bread. 1629 Cambridge St, Cambridge, MA. Open 7am – 5pm everyday.">
+<meta name="theme-color" content="#8a5035">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=30">
+<link rel="stylesheet" href="assets/preview-box-2.css?v=1">
+<script src="assets/transition.js?v=1" data-enter="no"></script>
+</head>
+<body>
+<div class="curtain" id="curtain" aria-hidden="true"><img src="assets/logo-light.svg" alt="" width="180" height="54"></div>
+<!-- tints the black-and-white photos in the site colours: shadows = black, mid-tones = kraft, highlights = cream -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="espresso-tone" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.067 0.26 0.765 0.89 0.96"/>
+      <feFuncG type="table" tableValues="0.067 0.20 0.592 0.80 0.94"/>
+      <feFuncB type="table" tableValues="0.067 0.14 0.412 0.69 0.90"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<header class="nav" id="nav" data-on="dark">
+  <nav class="nav__left" aria-label="Main">
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+    <button class="nav__menu-word" type="button" aria-controls="mnav" id="burgerWord">Menu</button>
+  </nav>
+  <a href="#top" class="nav__brand" aria-label="Asaro Bakery &amp; Cafe — back to top">
+    <img class="light" src="assets/logo-light.svg" alt="Asaro Bakery &amp; Cafe" width="114" height="34">
+    <img class="dark" src="assets/logo-oak.svg" alt="" width="114" height="34">
+  </a>
+  <div class="nav__right">
+    <a class="nav__ig" href="https://www.instagram.com/asarocafe/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg></a>
+    <a class="nav__btn" href="https://asarobakerycafe.toast.site/order" target="_blank" rel="noopener">Order</a>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<aside class="mnav" id="mnav" aria-hidden="true" aria-label="Menu">
+  <ul class="mnav__list">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#cafe">The Cafe</a></li>
+    <li><a href="/hiring">Hiring</a></li>
+    <li><a href="#order">Contact</a></li>
+  </ul>
+  <ul class="mnav__ext">
+    <li><a href="https://asarobakerycafe.toast.site/order" target="_blank" rel="noopener">Order</a></li>
+    <li><a href="https://www.toasttab.com/asaro-cafe-bakery-1629-cambridge-street/giftcards" target="_blank" rel="noopener">Gift Cards</a></li>
+    <li><a href="https://www.instagram.com/asarocafe/" target="_blank" rel="noopener">Instagram</a></li>
+  </ul>
+  <div class="mnav__foot">
+    <p>Open 7am – 5pm everyday<br>1629 Cambridge St, Cambridge, MA</p>
+    <a class="btn btn--ink" href="https://asarobakerycafe.toast.site/order" target="_blank" rel="noopener">Order Online <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+  </div>
+</aside>
+
+<main id="top">
+
+  <!-- HERO: big name, then a framed photo that opens to full screen as you scroll -->
+  <section class="hx">
+    <div class="hx__head" data-nav="light">
+      <h1 class="hx__title"><span class="hx__logo"><img src="assets/logo-oak.svg" alt="Asaro Bakery &amp; Cafe" width="1000" height="298"></span></h1>
+      <div class="hero__bar hx__bar">
+        <span class="status" id="status"><span id="statusText">Open 7am – 5pm everyday</span></span>
+        <a class="hero__addr" href="https://maps.google.com/?q=1629+Cambridge+St,+Cambridge,+MA+02138" target="_blank" rel="noopener">1629 Cambridge St, Cambridge, MA</a>
+      </div>
+    </div>
+    <div class="hx__cover" id="hxCover" data-nav="dark">
+      <div class="hx__media"><img class="hx__img is-on" src="assets/best/hero-flour.jpg" alt="Bakers dusting flour over shaped loaves" fetchpriority="high"></div>
+      <div class="hx__over wrap">
+        <p class="hx__line">Family-run, small-batch bakery near Harvard Square.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO: one statement, no photo -->
+  <section class="intro" id="intro" data-nav="light">
+    <div class="wrap intro__wrap">
+      <div class="intro__art" id="introArt" aria-hidden="true">
+        <svg id="introSvg" viewBox="392 -12 178 254" focusable="false"></svg>
+      </div>
+      <p class="big reveal">Our journey at Asaro Bakery &amp; Cafe is built on <em>passion, community,</em> and a love for great food.</p>
+    </div>
+  </section>
+
+  <!-- STORY: photo stays put while the story scrolls -->
+  <section class="half story" id="story" data-nav="light">
+    <div class="half__media"><img class="stick" src="assets/best/hiring-oven.jpg" alt="An Asaro baker smiling by the oven" loading="lazy"></div>
+    <div class="half__text story__text">
+        <h2 class="reveal">Our Story</h2>
+        <p class="reveal">Tzion and Jessica Barsheshet began their culinary adventure over 30 years ago in Israel, owning multiple restaurants, bars, and pubs. Asaro Bakery and Cafe is the continuation of their journey, but this time, it is accompanied by their children, Timna and Jason.</p>
+        <div class="family reveal">
+          <div><b>Timna</b><p>Coming from the fashion industry, Timna will head the bakery as Asaro’s head baker.</p></div>
+          <div><b>Jason</b><p>Jason, coming from a business and finance background, will head the operations side of the business.</p></div>
+        </div>
+        <p class="reveal">The heart of Asaro Bakery &amp; Cafe lies in our talented team of baristas and bakers, who bring expertise, creativity, and warmth to everything they do. Our menu, inspired by both local flavors and global trends, features a variety of baked goods, from classic croissants to innovative seasonal specialties. Sustainability is at the forefront of our operations, as we strive to minimize our environmental impact and support local producers.</p>
+        <p class="reveal">Our cafe is not just a business; it’s a community hub, where we host events, workshops, and support local artists. We invite you to visit Asaro, where every visit is an opportunity to indulge in the simple pleasures of great coffee and delicious treats.</p>
+    </div>
+  </section>
+
+  <!-- MENU: the menu as text, one photo beside it -->
+  <section class="half half--flip menu" id="menu" data-nav="light">
+    <div class="half__media"><img class="stick" src="assets/best/menu-challah.jpg" alt="A challah sandwich with slow-cooked brisket" loading="lazy"></div>
+    <div class="half__text">
+      <!-- FULL MENU — the real menu as text (from Menu.pdf), so it reads, zooms and searches on any device -->
+      <div class="fullmenu" id="full-menu">
+        <div class="fullmenu__head">
+          <h3 class="reveal">Full menu</h3>
+          <div class="tabs" role="tablist" aria-label="Menu sections">
+            <button class="tab" role="tab" id="t-breakfast" aria-controls="p-breakfast" aria-selected="true">Breakfast</button>
+            <button class="tab" role="tab" id="t-salads" aria-controls="p-salads" aria-selected="false" tabindex="-1">Salads</button>
+            <button class="tab" role="tab" id="t-sandwiches" aria-controls="p-sandwiches" aria-selected="false" tabindex="-1">Sandwiches</button>
+            <button class="tab" role="tab" id="t-drinks" aria-controls="p-drinks" aria-selected="false" tabindex="-1">Drinks</button>
+          </div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-breakfast" aria-labelledby="t-breakfast" tabindex="0">
+          <ul class="mlist">
+            <li class="mi"><h4><span>Not So Classic Breakfast Sandwich</span><span class="dots" aria-hidden="true"></span><span class="price">13.75</span></h4><p>Egg, whipped goat cheese, sundried tomato, caramelized onion, and mixed greens, on housemade challah.</p></li>
+            <li class="mi"><h4><span>Avocado Toast</span><span class="dots" aria-hidden="true"></span><span class="price">14.25</span></h4><p>Avocado, pesto spread, pickled onion, and crumbled feta, on housemade classic sourdough bread.</p></li>
+            <li class="mi"><h4><span>Smoked Salmon</span><span class="dots" aria-hidden="true"></span><span class="price">15.25</span></h4><p>Smoked salmon, pesto cream cheese, hard boiled egg, capers, cucumber, red onion, on a freshly baked challah.</p></li>
+            <li class="mi"><h4><span>Jerusalem Bagel Platter</span><span class="dots" aria-hidden="true"></span><span class="price">16.75</span></h4><p>Housemade Jerusalem bagel, tuna salad, hard boiled egg, hummus drizzled with olive oil, chopped salad, sundried tomato, labane za’atar, and olive oil.</p></li>
+            <li class="mi"><h4><span>Granola Bowl</span><span class="dots" aria-hidden="true"></span><span class="price">13.25</span></h4><p>Housemade granola, greek yogurt, fresh fruit, topped with honey.</p></li>
+          </ul>
+        </div>
+        <div class="panel" role="tabpanel" id="p-salads" aria-labelledby="t-salads" tabindex="0">
+          <p class="mnote">All salads come with a slice of our housemade bread.</p>
+          <ul class="mlist">
+            <li class="mi"><h4><span>Greek Salad</span><span class="dots" aria-hidden="true"></span><span class="price">15.75</span></h4><p>Fresh mixed greens, red onion, kalamata olives, cherry tomatoes, cucumber, shaved feta, drizzled with lemon vinaigrette dressing.</p></li>
+            <li class="mi"><h4><span>Beet Salad</span><span class="dots" aria-hidden="true"></span><span class="price">15.75</span></h4><p>Grilled chicken, beets, roasted zucchini, roasted sweet potato, walnuts, crumbled feta, kale, and mixed greens, drizzled with date vinaigrette.</p></li>
+            <li class="mi"><h4><span>Mediterranean</span><span class="dots" aria-hidden="true"></span><span class="price">15.75</span></h4><p>Chopped tomato, cucumber, red onion, radish, chickpeas and parsley, drizzle of lemon olive oil dressing, topped with labane delights over a bed of mixed greens.</p></li>
+            <li class="mi"><h4><span>Luna</span><span class="dots" aria-hidden="true"></span><span class="price">17.25</span></h4><p>Sliced crispy schnitzel, laid on top of mixed greens, crispy eggplant, chopped beets, pickled onion, crumbled feta, drizzled with date vinaigrette.</p></li>
+          </ul>
+        </div>
+        <div class="panel" role="tabpanel" id="p-sandwiches" aria-labelledby="t-sandwiches" tabindex="0">
+          <ul class="mlist">
+            <li class="mi"><h4><span>Egg Salad Sandwich</span><span class="dots" aria-hidden="true"></span><span class="price">14.75</span></h4><p>Asaro’s egg salad, mixed greens, pickled onion, and garlic aioli dressing, on housemade challah bread.</p></li>
+            <li class="mi"><h4><span>Tuna Salad Sandwich</span><span class="dots" aria-hidden="true"></span><span class="price">14.75</span></h4><p>Asaro’s tuna salad, radish, provolone cheese, mixed greens, and mustard dressing, on our challah bread.</p></li>
+            <li class="mi"><h4><span>Crispy Schnitzel Sandwich</span><span class="dots" aria-hidden="true"></span><span class="price">17.75</span></h4><p>Crispy schnitzel, fried eggplant, housemade matbucha, pickles, and hummus, on housemade challah.</p></li>
+            <li class="mi"><h4><span>Dried Fruit Chicken Thigh Sandwich</span><span class="dots" aria-hidden="true"></span><span class="price">17.75</span></h4><p>Slow cooked chicken thigh with dried apricot, dried plum, dried raisins, garlic aioli, pickled onion, and mixed greens, on housemade challah.</p></li>
+            <li class="mi"><h4><span>Meatball Sandwich</span><span class="dots" aria-hidden="true"></span><span class="price">17.75</span></h4><p>Turkey meatball, sundried tomato paste, caramelized onion, grated parmesan, and mixed greens, on housemade challah.</p></li>
+          </ul>
+        </div>
+        <div class="panel" role="tabpanel" id="p-drinks" aria-labelledby="t-drinks" tabindex="0">
+          <div class="dcols">
+            <div><h4 class="dhead">Hot</h4><ul class="dlist">
+              <li class="di"><span>Drip <small>8oz/12oz/16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">3.75/4/4.25</span></li>
+              <li class="di"><span>Espresso</span><span class="dots" aria-hidden="true"></span><span class="price">4</span></li>
+              <li class="di"><span>Macchiato</span><span class="dots" aria-hidden="true"></span><span class="price">4.5</span></li>
+              <li class="di"><span>Cortado</span><span class="dots" aria-hidden="true"></span><span class="price">4.75</span></li>
+              <li class="di"><span>Cappuccino</span><span class="dots" aria-hidden="true"></span><span class="price">5.25</span></li>
+              <li class="di"><span>Latte <small>12oz/16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">5.25/5.75</span></li>
+              <li class="di"><span>Americano <small>16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">4.25/4.5</span></li>
+              <li class="di"><span>Mocha <small>12oz/16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">5.75/6</span></li>
+              <li class="di"><span>Hot chocolate <small>8oz/12oz/16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">5.25/5.75/6.25</span></li>
+              <li class="di"><span>Matcha <small>12oz/16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">5.5/6.5</span></li>
+              <li class="di"><span>Chai latte <small>12oz/16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">5.5/6</span></li>
+              <li class="di"><span>Tea <small>16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">4.25</span></li>
+              <li class="di"><span>Jungle tea <small>16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">6.5</span></li>
+            </ul></div>
+            <div><h4 class="dhead">Cold</h4><ul class="dlist">
+              <li class="di"><span>Cold brew <small>12oz/16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">5.25/6.25</span></li>
+              <li class="di"><span>Iced cappuccino</span><span class="dots" aria-hidden="true"></span><span class="price">5.5</span></li>
+              <li class="di"><span>Iced latte <small>16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">5.75</span></li>
+              <li class="di"><span>Draft latte <small>12oz/16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">6/6.75</span></li>
+              <li class="di"><span>Iced chai latte <small>16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">6</span></li>
+              <li class="di"><span>Draft chai latte <small>12oz/16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">6/6.5</span></li>
+              <li class="di"><span>Black &amp; tan <small>12oz/16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">6/6.5</span></li>
+              <li class="di"><span>Iced mocha <small>16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">6.75</span></li>
+              <li class="di"><span>Iced matcha <small>16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">6.25</span></li>
+              <li class="di"><span>Iced tea <small>16oz</small></span><span class="dots" aria-hidden="true"></span><span class="price">5</span></li>
+              <li class="di"><span>Affogato</span><span class="dots" aria-hidden="true"></span><span class="price">8</span></li>
+            </ul></div>
+          </div>
+          <p class="mnote">Milk options: whole, low fat, oat, almond, pistachio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER: Toast banner -->
+  <section class="toast" id="order" data-nav="dark" aria-label="Order online">
+    <div class="wrap toast__body">
+      <p class="toast__kicker reveal">Order online through Toast.</p>
+      <a class="toast__big" href="https://asarobakerycafe.toast.site/order" target="_blank" rel="noopener"><span class="toast__word">Order</span> <span class="toast__word">on</span> <span class="toast__last"><span class="toast__word">Toast</span> <span class="toast__arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg></span></span></a>
+      <div class="toast__foot reveal">
+        <span>Open 7am – 5pm everyday</span>
+        <span>1629 Cambridge St, Cambridge, MA</span>
+        <span class="toast__links"><a class="btn btn--cream" href="https://asarobakerycafe.toast.site/order" target="_blank" rel="noopener">Order on Toast <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a><a class="btn btn--ghost" href="https://www.toasttab.com/asaro-cafe-bakery-1629-cambridge-street/giftcards" target="_blank" rel="noopener">Gift Cards</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE CAFE: full-screen photos that slide by themselves -->
+  <section class="cafe slides" id="cafe" data-nav="dark" aria-label="Photos of the cafe" aria-roledescription="carousel">
+    <div class="slides__track" id="slides">
+      <div class="slide"><img src="assets/best/cafe-pie-latte.jpg" alt="A slice of pecan pie dipped into a latte" loading="lazy"></div>
+      <div class="slide"><img src="assets/best/cafe-croissants.jpg" alt="Butter croissants on a cake stand" loading="lazy"></div>
+      <div class="slide"><img src="assets/best/cafe-espresso.jpg" alt="An espresso shot pulling into a cup" loading="lazy"></div>
+      <div class="slide"><img src="assets/best/cafe-pies.jpg" alt="Pie slices and a latte on a wooden table" loading="lazy"></div>
+      <div class="slide"><img src="assets/best/cafe-cappuccino.jpg" alt="A cappuccino on Asaro paper" loading="lazy"></div>
+      <div class="slide"><img src="assets/best/cafe-almond-tart.jpg" alt="An almond tart on a wooden stool" loading="lazy"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" data-nav="light">
+  <div class="wrap">
+    <div class="footer__brand"><div class="footer__logo" id="footerLogo"><img src="assets/logo-oak.svg" alt="Asaro Bakery &amp; Cafe" loading="lazy" width="1000" height="298"></div></div>
+    <div class="info footer__info">
+      <div><h3>Asaro Bakery &amp; Cafe</h3><a href="https://maps.google.com/?q=Asaro+Bakery+%26+Cafe,+1629+Cambridge+St,+Cambridge,+MA+02138" target="_blank" rel="noopener">1629 Cambridge St<br>Cambridge, MA 02138</a><a class="footer__dir" href="https://maps.google.com/?q=Asaro+Bakery+%26+Cafe,+1629+Cambridge+St,+Cambridge,+MA+02138" target="_blank" rel="noopener">Directions ↗</a></div>
+      <div><h3>Open</h3><p>7am – 5pm<br>everyday</p></div>
+      <div><h3>Phone</h3><a href="tel:+16173953132">(617) 395-3132</a></div>
+      <div><h3>Email</h3><a href="mailto:info@asarocafe.com">info@asarocafe.com</a></div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="yr">2026</span> Lior Doron. All rights reserved.</span>
+      <nav>
+        <a href="https://www.instagram.com/asarocafe/" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:info@asarocafe.com">info@asarocafe.com</a>
+        <a href="/hiring">We’re hiring</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(() => {
+  // ── smooth scroll: Lenis with the same feel as ballenacabo.com (lerp .075, duration 1.4)
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lenis = (!calm && window.Lenis) ? new Lenis({ lerp: 0.075, duration: 1.4 }) : null;
+  if (lenis) {
+    const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  } else {
+    document.documentElement.style.scrollBehavior = calm ? 'auto' : 'smooth';
+  }
+  // in-page links glide to their section, leaving room for the nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    const target = id === '#top' ? 0 : document.querySelector(id);
+    if (target === null) return;
+    e.preventDefault();
+    document.dispatchEvent(new Event('asaro:close'));
+    const nv = document.getElementById('nav'), h = nv ? nv.offsetHeight - (nv.classList.contains('is-scrolled') ? 0 : 20) : 72;
+    const off = id === '#top' ? 0 : -(h - 1);
+    requestAnimationFrame(() => {
+      if (lenis) lenis.scrollTo(target, { offset: off, force: true, duration: 1.6, easing: x => 1 - Math.pow(1 - x, 4) });
+      else scrollTo({ top: id === '#top' ? 0 : target.getBoundingClientRect().top + scrollY + off, behavior: 'smooth' });
+    });
+    history.replaceState(null, '', id);
+  }));
+
+  // ── nav: wrap menu words so they can tilt into italic without shifting ──
+  document.querySelectorAll('.nav__trigger, .mnav__list > li > button').forEach(b => {
+    const txt = [...b.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+    if (!txt) return;
+    const s = document.createElement('span'); s.className = 'tilt'; s.textContent = txt.textContent.trim(); s.dataset.text = s.textContent;
+    txt.replaceWith(s, ' ');
+  });
+  document.querySelectorAll('.nav__sub a, .mnav__sub a, .mnav__list > li > a').forEach(a => { a.classList.add('tilt'); a.dataset.text = a.textContent.trim(); });
+  // ── nav ──
+  const nav = document.getElementById('nav'), scrim = document.getElementById('scrim');
+  const items = [...nav.querySelectorAll('.nav__item')];
+  const closeDrop = () => {
+    items.forEach(i => { i.classList.remove('is-active'); i.querySelector('.nav__trigger')?.setAttribute('aria-expanded', false); });
+    nav.classList.remove('is-open'); scrim.classList.remove('is-on');
+    if (lenis) lenis.start();
+  };
+  items.forEach(item => {
+    const t = item.querySelector('.nav__trigger'); if (!t) return;
+    t.addEventListener('click', e => {
+      e.stopPropagation();
+      const was = item.classList.contains('is-active');
+      closeDrop();
+      if (!was) { item.classList.add('is-active'); t.setAttribute('aria-expanded', true); nav.classList.add('is-open'); scrim.classList.add('is-on'); if (lenis) lenis.stop(); }
+    });
+  });
+  nav.querySelectorAll('.nav__sub a').forEach(a => a.addEventListener('click', closeDrop));
+  scrim.addEventListener('click', closeDrop);
+
+  // phone panel
+  const burger = document.getElementById('burger'), mnav = document.getElementById('mnav');
+  const setMenu = on => {
+    nav.classList.toggle('is-menu', on); mnav.classList.toggle('is-on', on); scrim.classList.toggle('is-on', on);
+    mnav.setAttribute('aria-hidden', !on); burger.setAttribute('aria-expanded', on);
+    burger.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
+    if (lenis) on ? lenis.stop() : lenis.start();
+  };
+  burger.addEventListener('click', () => setMenu(!mnav.classList.contains('is-on')));
+  document.getElementById('burgerWord').addEventListener('click', () => setMenu(!mnav.classList.contains('is-on')));
+  document.addEventListener('asaro:close', () => { closeDrop(); setMenu(false); });
+  scrim.addEventListener('click', () => setMenu(false));
+  mnav.querySelectorAll('.mnav__list > li > button').forEach(b => b.addEventListener('click', () => {
+    const li = b.parentElement, was = li.classList.contains('is-active');
+    mnav.querySelectorAll('.mnav__list > li').forEach(x => x.classList.remove('is-active'));
+    if (!was) li.classList.add('is-active');
+  }));
+  mnav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrop(); setMenu(false); } });
+
+  // text colour follows whatever section is behind the nav; small logo appears after the hero
+  const navTheme = () => {
+    const y = nav.offsetHeight / 2;
+    const sec = [...document.querySelectorAll('[data-nav]')].find(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+    nav.dataset.on = sec ? sec.dataset.nav : 'light';
+    nav.classList.toggle('is-scrolled', scrollY > innerHeight * 0.8);
+    // past the hero the nav takes the colour of the section behind it, like a printed page header
+    let bg = 'transparent';
+    if (scrollY > innerHeight * 0.8 && sec) {
+      bg = getComputedStyle(sec).backgroundColor;
+      if (bg === 'rgba(0, 0, 0, 0)') bg = getComputedStyle(document.body).backgroundColor;
+    }
+    nav.style.setProperty('--nav-bg', bg);
+    document.documentElement.style.setProperty('--navh', nav.offsetHeight + 'px');
+  };
+  let tick = false;
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { navTheme(); tick = false; }); } }, { passive: true });
+  addEventListener('resize', navTheme); navTheme();
+
+  // open/closed from the real hours (7am–5pm everyday), Cambridge time
+  const el = document.getElementById('status'), txt = document.getElementById('statusText');
+  const update = () => {
+    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    const m = now.getHours() * 60 + now.getMinutes();
+    const open = m >= 420 && m < 1020;
+    el.classList.toggle('is-open', open);
+    txt.textContent = open ? 'Open now · 7am – 5pm' : 'Closed · open 7am – 5pm';
+  };
+  update(); setInterval(update, 60000);
+
+  // cafe gallery: full-screen photos slide left by themselves, in an endless loop (swipe works too)
+  const track = document.getElementById('slides');
+  if (track) {
+    const real = [...track.children];
+    track.appendChild(real[0].cloneNode(true));                   // a copy of the first photo makes the loop seamless
+    let i = 0, busy = false;
+    const go = (n, anim = true) => {
+      i = n; track.style.transition = anim ? '' : 'none';
+      track.style.transform = `translate3d(${-100 * i}%,0,0)`;
+      if (!anim) track.getBoundingClientRect();
+    };
+    const settle = () => {
+      busy = false;
+      if (i === real.length) go(0, false);                          // jumped past the last photo: quietly back to the first
+    };
+    track.addEventListener('transitionend', e => { if (e.target === track) settle(); });
+    const guard = () => setTimeout(() => { if (busy) settle(); }, 1400);   // never get stuck if a transition is skipped
+    const next = () => { if (busy) return; busy = true; go(i + 1); guard(); };
+    const prev = () => { if (busy) return; busy = true; if (i === 0) { go(real.length, false); requestAnimationFrame(() => go(real.length - 1)); } else go(i - 1); guard(); };
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = setInterval(() => { if (!document.hidden) next(); }, calm ? 7000 : 4500);
+    let sx = null;
+    track.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) < 40) return; clearInterval(timer); dx < 0 ? next() : prev();
+      timer = setInterval(() => { if (!document.hidden) next(); }, calm ? 7000 : 4500);
+    }, { passive: true });
+  }
+
+  // ── Instagram live feed ──
+  // Paste your Behold.so JSON feed URL between the quotes, e.g. 'https://feeds.behold.so/AbC123'.
+  // The newest posts from the feed go first; any empty spots are filled with the saved posts,
+  // so the grid always shows 12 (Behold's free plan sends 6). Left empty, only saved posts show.
+  const IG_FEED_URL = '';
+  if (IG_FEED_URL && document.getElementById('igGrid')) {
+    fetch(IG_FEED_URL).then(r => r.json()).then(d => {
+      const live = (Array.isArray(d) ? d : d.posts || []);
+      if (!live.length) return;
+      const grid = document.getElementById('igGrid');
+      const saved = [...grid.children];
+      const mark = grid.querySelector('.ig-mark').outerHTML;
+      const reel = grid.querySelector('.ig-reel')?.outerHTML || '';
+      const idOf = url => (url.match(/\/(?:p|reel|tv)\/([^/?#]+)/) || [])[1];
+      const liveIds = new Set(live.map(p => idOf(p.permalink)));
+      const tiles = live.slice(0, 12).map(p => {
+        const li = document.createElement('li');
+        const src = p.sizes?.medium?.mediaUrl || p.thumbnailUrl || p.mediaUrl;
+        const isVid = p.mediaType === 'VIDEO';
+        const bg = p.colorPalette?.dominant ? `background:rgb(${p.colorPalette.dominant})` : '';
+        const alt = (p.altText || 'Instagram post by @asarocafe').replace(/"/g, '&quot;');
+        li.innerHTML = `<a href="${p.permalink}" target="_blank" rel="noopener" aria-label="${isVid ? 'Reel' : 'Post'} on Instagram" style="${bg}"><img src="${src}" alt="${alt}" loading="lazy">${isVid ? reel : ''}${mark}</a>`;
+        return li;
+      });
+      const fill = saved.filter(li => !liveIds.has(idOf(li.querySelector('a').href)));
+      grid.replaceChildren(...tiles, ...fill.slice(0, Math.max(0, 12 - tiles.length)));
+    }).catch(() => {});
+  }
+
+  // full menu tabs (ARIA tabs: click, arrow keys, Home/End); without JS every section simply shows
+  const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
+  const show = (tab, focus) => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', e => {
+      const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (k === undefined) return;
+      e.preventDefault(); show(tabs[(k + tabs.length) % tabs.length], true);
+    });
+  });
+  if (tabs.length) show(tabs[0]);
+
+  // split headings and the intro quote into words for the word-by-word reveal
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const split = (el, cls) => {
+      let i = 0;
+      const walk = node => [...node.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(' '); return; }
+            const w = document.createElement('span'), s = document.createElement('span');
+            w.className = 'w';
+            s.textContent = part; s.style.setProperty('--i', i++);
+            w.append(s); frag.append(w);
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1 && c.classList.contains('w')) {
+          c.firstElementChild.style.setProperty('--i', i++);
+        } else if (c.nodeType === 1) walk(c);
+      });
+      walk(el);
+      el.classList.add('reveal', cls);
+    };
+    // headlines: letters rise 20px and fade in, 22ms apart, replaying each time they enter (as on restaurantzimmerl.at)
+    const chars = el => {
+      let i = 0;
+      el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+      const walk = node => [...node.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(' '); return; }
+            const word = document.createElement('span'); word.className = 'word'; word.setAttribute('aria-hidden', 'true');
+            [...part].forEach(ch => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; s.style.setProperty('--i', i++); word.append(s); });
+            frag.append(word);
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1) walk(c);
+      });
+      walk(el);
+      el.classList.add('chars');
+    };
+    const heads = [...document.querySelectorAll('main h2, .fullmenu h3')];
+    heads.forEach(h => { h.classList.remove('reveal'); chars(h); });
+    const hio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in', e.isIntersecting)));
+    heads.forEach(h => hio.observe(h));
+    document.querySelectorAll('.intro p.big').forEach(p => split(p, 'soft'));
+  }
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(n => io.observe(n));
+
+  const yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
+})();
+</script>
+<script>
+/* ── Intro drawing: one continuous line traces the logo's wheat A — up the stalk,
+      through the leaves and grains, finishing on the A's stroke — then it fills in ── */
+(() => {
+  const art = document.getElementById('introArt'), svg = document.getElementById('introSvg');
+  if (!art || !svg) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = v => Math.max(0, Math.min(1, v));
+  let parts = [], total = 0;
+  const update = () => {
+    if (!parts.length) return;
+    const r = art.getBoundingClientRect(), vh = innerHeight;
+    const start = vh * .95, end = vh * .42 - r.height / 2;          // starts as it enters, finished near mid-screen
+    const p = calm ? 1 : clamp((start - r.top) / Math.max(1, start - end));
+    const pen = clamp(p / .82) * total;                              // how far along the single line the pen has travelled
+    const fill = clamp((p - .78) / .22);
+    parts.forEach(s => {
+      const k = clamp((pen - s.at) / s.len);
+      s.el.style.strokeDashoffset = s.len * (1 - k);
+      s.el.style.fillOpacity = fill;
+    });
+  };
+  fetch('assets/intro-wheat-a.svg').then(r => r.text()).then(txt => {
+    const g = new DOMParser().parseFromString(txt, 'image/svg+xml').querySelector('g');
+    if (!g) return;
+    svg.append(document.importNode(g, true));
+    const els = [...svg.querySelectorAll('path')];
+    const aStroke = els.pop();                                       // the A's right stroke is drawn last
+    // climb the wheat from its base upward, so the line reads as one stroke growing up the stalk
+    els.sort((x, y) => y.getBoundingClientRect().bottom - x.getBoundingClientRect().bottom);
+    els.push(aStroke);
+    let at = 0;
+    parts = els.map(el => { const len = el.getTotalLength(); el.style.strokeDasharray = `${len} ${len}`; const s = { el, len, at }; at += len; return s; });
+    total = at; update();
+  }).catch(() => {});
+  let tick = false;
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { update(); tick = false; }); } }, { passive: true });
+  addEventListener('resize', update);
+})();
+</script>
+<script>
+/* ── motion: photos open as they arrive, gentle drift, scroll line, the cafe photos move on by themselves ── */
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const media = [...document.querySelectorAll('.half__media:not(.visit__map), .cafe__stage')];
+  if (!calm) {
+    media.forEach(m => m.classList.add('clip'));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    media.forEach(m => io.observe(m));
+  }
+  const drift = [...document.querySelectorAll('img.drift')], nav = document.getElementById('nav');
+  const tick = () => {
+    const vh = innerHeight;
+    if (!calm) drift.forEach(img => {
+      const r = img.parentElement.getBoundingClientRect();
+      const p = (r.top + r.height / 2 - vh / 2) / (vh + r.height);
+      img.style.transform = `translate3d(0,${(p * -14).toFixed(2)}%,0) scale(1.14)`;
+    });
+    const max = document.documentElement.scrollHeight - vh;
+    nav.style.setProperty('--prog', max > 0 ? (scrollY / max).toFixed(4) : 0);
+  };
+  let t = false;
+  addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { tick(); t = false; }); } }, { passive: true });
+  addEventListener('resize', tick); tick();
+  const rail = document.getElementById('rail');
+  if (rail && !calm) {
+    let vis = false, hold = false;
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold: .4 }).observe(rail);
+    rail.addEventListener('pointerenter', () => hold = true); rail.addEventListener('pointerleave', () => hold = false);
+    setInterval(() => {
+      if (!vis || hold || document.hidden) return;
+      const w = rail.clientWidth, end = rail.scrollLeft + w >= rail.scrollWidth - 4;
+      rail.scrollTo({ left: end ? 0 : rail.scrollLeft + w, behavior: 'smooth' });
+    }, 5000);
+  }
+})();
+</script>
+<script>
+/* ── hero: curtain lifts, the name rises, the framed photo opens to full screen as you scroll ── */
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const curtain = document.getElementById('curtain'), cover = document.getElementById('hxCover');
+  const go = () => {
+    if (calm) { curtain?.classList.add('is-gone'); document.documentElement.classList.add('is-ready'); return; }
+    setTimeout(() => { curtain.classList.add('is-off'); setTimeout(() => document.documentElement.classList.add('is-ready'), 450); setTimeout(() => curtain.classList.add('is-gone'), 1300); }, 700);
+  };
+  if (document.readyState === 'complete') go(); else addEventListener('load', go);
+  setTimeout(() => { curtain?.classList.add('is-gone'); document.documentElement.classList.add('is-ready'); }, 4000);   // never get stuck behind the curtain
+  if (!cover || calm) return;
+  const gutter = () => innerWidth < 760 ? 14 : 36;
+  const frame = () => {
+    const vh = innerHeight, top = cover.getBoundingClientRect().top;
+    const navH = (document.getElementById('nav')?.offsetHeight || 72);
+    const docTop = top + scrollY, run = Math.max(1, docTop - navH);
+    const p = Math.max(0, Math.min(1, scrollY / run));   // 0 = framed (as the page opens), 1 = edge to edge once it reaches the top bar
+    cover.style.setProperty('--hx-in', ((1 - p) * gutter()).toFixed(2) + 'px');
+    cover.style.setProperty('--hx-r', ((1 - p) * 22).toFixed(2) + 'px');
+    cover.style.setProperty('--hx-y', (Math.max(-1, Math.min(1, top / vh)) * -6).toFixed(2) + '%');
+  };
+  let t = false;
+  addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { frame(); t = false; }); } }, { passive: true });
+  // the photo stays put once it fills the screen, and the sections below slide up over it
+  const hx = cover.closest('.hx');
+  const stick = () => hx && hx.style.setProperty('--hx-stick', -(cover.offsetTop) + 'px');
+  addEventListener('resize', () => { stick(); frame(); }); addEventListener('load', stick); stick(); frame();
+})();
+</script>
+</body>
+</html>
