@@ -1,0 +1,6 @@
+/* Demo for the owners (not linked from the site): the website in the new box colour #8d6c3f, measured from the box photo of Dec 18, 2026 */
+:root{--bg:#8d6c3f;--kraft:#8d6c3f;--muted:#111111;--line:rgba(17,17,17,.28);--oak-2:#7a5c33}
+.scrim{background:rgba(141,108,63,.6)}
+.toast__track span span,.toast__big:hover .toast__word{color:#8d6c3f}
+.toast__big:hover .toast__arrow{background:#8d6c3f;border-color:#8d6c3f}
+.btn--cream:hover{background:#8d6c3f;color:#111111}
